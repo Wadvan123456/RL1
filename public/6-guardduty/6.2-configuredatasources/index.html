@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en" class="js csstransforms3d">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="Hugo 0.148.0">
+    <meta name="description" content="">
+<meta name="author" content="journeyoftheaverageguy@gmail.com">
+
+    <link rel="icon" href="//localhost:1313/images/favicon.png" type="image/png">
+
+    <title>Configure Data Sources :: AWS System Manager</title>
+
+    
+    <link href="//localhost:1313/css/nucleus.css?1754817525" rel="stylesheet">
+    <link href="//localhost:1313/css/fontawesome-all.min.css?1754817525" rel="stylesheet">
+    <link href="//localhost:1313/css/hybrid.css?1754817525" rel="stylesheet">
+    <link href="//localhost:1313/css/featherlight.min.css?1754817525" rel="stylesheet">
+    <link href="//localhost:1313/css/perfect-scrollbar.min.css?1754817525" rel="stylesheet">
+    <link href="//localhost:1313/css/auto-complete.css?1754817525" rel="stylesheet">
+    <link href="//localhost:1313/css/atom-one-dark-reasonable.css?1754817525" rel="stylesheet">
+    <link href="//localhost:1313/css/theme.css?1754817525" rel="stylesheet">
+    <link href="//localhost:1313/css/hugo-theme.css?1754817525" rel="stylesheet">
+    
+    <link href="//localhost:1313/css/theme-workshop.css?1754817525" rel="stylesheet">
+    
+    
+
+    <script src="//localhost:1313/js/jquery-3.3.1.min.js?1754817525"></script>
+
+    <style>
+      :root #header + #content > #left > #rlblock_left{
+          display:none !important;
+      }
+      
+    </style>
+    
+  </head>
+  <body class="" data-url="//localhost:1313/6-guardduty/6.2-configuredatasources/">
+    <nav id="sidebar" class="showVisitedLinks">
+
+
+
+  <div id="header-wrapper">
+    <div id="header">
+      <a id="logo" href="//localhost:1313/">
+
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="30%"><defs><style>.cls-1{fill:#fff;}.cls-2{fill:#f90;fill-rule:evenodd;}</style></defs><title>AWS-Logo_White-Color</title><path class="cls-1" d="M14.09,10.85a4.7,4.7,0,0,0,.19,1.48,7.73,7.73,0,0,0,.54,1.19.77.77,0,0,1,.12.38.64.64,0,0,1-.32.49l-1,.7a.83.83,0,0,1-.44.15.69.69,0,0,1-.49-.23,3.8,3.8,0,0,1-.6-.77q-.25-.42-.51-1a6.14,6.14,0,0,1-4.89,2.3,4.54,4.54,0,0,1-3.32-1.19,4.27,4.27,0,0,1-1.22-3.2A4.28,4.28,0,0,1,3.61,7.75,6.06,6.06,0,0,1,7.69,6.46a12.47,12.47,0,0,1,1.76.13q.92.13,1.91.36V5.73a3.65,3.65,0,0,0-.79-2.66A3.81,3.81,0,0,0,7.86,2.3a7.71,7.71,0,0,0-1.79.22,12.78,12.78,0,0,0-1.79.57,4.55,4.55,0,0,1-.58.22l-.26,0q-.35,0-.35-.52V2a1.09,1.09,0,0,1,.12-.58,1.2,1.2,0,0,1,.47-.35A10.88,10.88,0,0,1,5.77.32,10.19,10.19,0,0,1,8.36,0a6,6,0,0,1,4.35,1.35,5.49,5.49,0,0,1,1.38,4.09ZM7.34,13.38a5.36,5.36,0,0,0,1.72-.31A3.63,3.63,0,0,0,10.63,12,2.62,2.62,0,0,0,11.19,11a5.63,5.63,0,0,0,.16-1.44v-.7a14.35,14.35,0,0,0-1.53-.28,12.37,12.37,0,0,0-1.56-.1,3.84,3.84,0,0,0-2.47.67A2.34,2.34,0,0,0,5,11a2.35,2.35,0,0,0,.61,1.76A2.4,2.4,0,0,0,7.34,13.38Zm13.35,1.8a1,1,0,0,1-.64-.16,1.3,1.3,0,0,1-.35-.65L15.81,1.51a3,3,0,0,1-.15-.67.36.36,0,0,1,.41-.41H17.7a1,1,0,0,1,.65.16,1.4,1.4,0,0,1,.33.65l2.79,11,2.59-11A1.17,1.17,0,0,1,24.39.6a1.1,1.1,0,0,1,.67-.16H26.4a1.1,1.1,0,0,1,.67.16,1.17,1.17,0,0,1,.32.65L30,12.39,32.88,1.25A1.39,1.39,0,0,1,33.22.6a1,1,0,0,1,.65-.16h1.54a.36.36,0,0,1,.41.41,1.36,1.36,0,0,1,0,.26,3.64,3.64,0,0,1-.12.41l-4,12.86a1.3,1.3,0,0,1-.35.65,1,1,0,0,1-.64.16H29.25a1,1,0,0,1-.67-.17,1.26,1.26,0,0,1-.32-.67L25.67,3.64,23.11,14.34a1.26,1.26,0,0,1-.32.67,1,1,0,0,1-.67.17Zm21.36.44a11.28,11.28,0,0,1-2.56-.29,7.44,7.44,0,0,1-1.92-.67,1,1,0,0,1-.61-.93v-.84q0-.52.38-.52a.9.9,0,0,1,.31.06l.42.17a8.77,8.77,0,0,0,1.83.58,9.78,9.78,0,0,0,2,.2,4.48,4.48,0,0,0,2.43-.55,1.76,1.76,0,0,0,.86-1.57,1.61,1.61,0,0,0-.45-1.16A4.29,4.29,0,0,0,43,9.22l-2.41-.76A5.15,5.15,0,0,1,38,6.78a3.94,3.94,0,0,1-.83-2.41,3.7,3.7,0,0,1,.45-1.85,4.47,4.47,0,0,1,1.19-1.37A5.27,5.27,0,0,1,40.51.29,7.4,7.4,0,0,1,42.6,0a8.87,8.87,0,0,1,1.12.07q.57.07,1.08.19t.95.26a4.27,4.27,0,0,1,.7.29,1.59,1.59,0,0,1,.49.41.94.94,0,0,1,.15.55v.79q0,.52-.38.52a1.76,1.76,0,0,1-.64-.2,7.74,7.74,0,0,0-3.2-.64,4.37,4.37,0,0,0-2.21.47,1.6,1.6,0,0,0-.79,1.48,1.58,1.58,0,0,0,.49,1.18,4.94,4.94,0,0,0,1.83.92L44.55,7a5.08,5.08,0,0,1,2.57,1.6A3.76,3.76,0,0,1,47.9,11a4.21,4.21,0,0,1-.44,1.93,4.4,4.4,0,0,1-1.21,1.47,5.43,5.43,0,0,1-1.85.93A8.25,8.25,0,0,1,42.05,15.62Z"></path><path class="cls-2" d="M45.19,23.81C39.72,27.85,31.78,30,25,30A36.64,36.64,0,0,1,.22,20.57c-.51-.46-.06-1.09.56-.74A49.78,49.78,0,0,0,25.53,26.4,49.23,49.23,0,0,0,44.4,22.53C45.32,22.14,46.1,23.14,45.19,23.81Z"></path><path class="cls-2" d="M47.47,21.21c-.7-.9-4.63-.42-6.39-.21-.53.06-.62-.4-.14-.74,3.13-2.2,8.27-1.57,8.86-.83s-.16,5.89-3.09,8.35c-.45.38-.88.18-.68-.32C46.69,25.8,48.17,22.11,47.47,21.21Z"></path></svg>
+
+</a>
+
+    </div>
+    
+        <div class="searchbox">
+    <label for="search-by"><i class="fas fa-search"></i></label>
+    <input data-search-input id="search-by" type="search" placeholder="Search...">
+    <span data-search-clear=""><i class="fas fa-times"></i></span>
+</div>
+
+<script type="text/javascript" src="//localhost:1313/js/lunr.min.js?1754817525"></script>
+<script type="text/javascript" src="//localhost:1313/js/auto-complete.js?1754817525"></script>
+<script type="text/javascript">
+    
+        var baseurl = "\/\/localhost:1313\/";
+    
+</script>
+<script type="text/javascript" src="//localhost:1313/js/search.js?1754817525"></script>
+
+    
+  </div>
+
+    <div class="highlightable">
+    <ul class="topics">
+
+        
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-introduce/" title="Introduction" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/1-introduce/">
+           <b> 1. </b> Introduction
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/2-prerequiste/" title="Prerequiste" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/2-prerequiste/">
+           <b> 2. </b> Prerequiste
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/3-vpc-network/" title="VPC Network Configuration" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/3-vpc-network/">
+           <b> 3. </b> VPC Network Configuration
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/3-vpc-network/3.1-createvpc/" title="Create VPC" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/3-vpc-network/3.1-createvpc/">
+           <b> 3.1 </b> Create VPC
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/3-vpc-network/3.2-createsecuritygroups/" title="Create Security Groups" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/3-vpc-network/3.2-createsecuritygroups/">
+           <b> 3.2 </b> Create Security Groups
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/3-vpc-network/3.3-createvpcendpoints/" title="Create VPC Endpoints" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/3-vpc-network/3.3-createvpcendpoints/">
+           <b> 3.3 </b> Create VPC Endpoints
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/3-vpc-network/3.4-createnetworkacls/" title="Create Network ACLs" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/3-vpc-network/3.4-createnetworkacls/">
+           <b> 3.4 </b> Create Network ACLs
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-iam-policies/" title="IAM Policies Setup" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/4-iam-policies/">
+           <b> 4. </b> IAM Policies Setup
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-iam-policies/4.1-createapppolicy/" title="Create Application Policy" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/4-iam-policies/4.1-createapppolicy/">
+           <b> 4.1 </b> Create Application Policy
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-iam-policies/4.2-createdbpolicy/" title="Create Database Policy" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/4-iam-policies/4.2-createdbpolicy/">
+           <b> 4.2 </b> Create Database Policy
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-iam-policies/4.3-createmonitoringpolicy/" title="Create Monitoring Policy" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/4-iam-policies/4.3-createmonitoringpolicy/">
+           <b> 4.3 </b> Create Monitoring Policy
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-iam-policies/4.4-createroles/" title="Create Roles" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/4-iam-policies/4.4-createroles/">
+           <b> 4.4 </b> Create Roles
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-iam-policies/4.5-createusergroups/" title="Create User Groups" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/4-iam-policies/4.5-createusergroups/">
+           <b> 4.5 </b> Create User Groups
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/5-waf-config/" title="AWS WAF Configuration" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/5-waf-config/">
+           <b> 5. </b> AWS WAF Configuration
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/5-waf-config/5.1-createwebacl/" title="Create Web ACL" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/5-waf-config/5.1-createwebacl/">
+           <b> 5.1 </b> Create Web ACL
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/5-waf-config/5.2-addmanagedrulesgroups/" title="Add Managed Rules Groups" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/5-waf-config/5.2-addmanagedrulesgroups/">
+           <b> 5.2 </b> Add Managed Rules Groups
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/6-guardduty/" title="Enable &amp; Configure GuardDuty" class="dd-item
+        parent
+        
+        
+        ">
+      <a href="//localhost:1313/6-guardduty/">
+           <b> 6. </b> Enable &amp; Configure GuardDuty
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/6-guardduty/6.1-enableguardduty/" title="Enable GuardDuty" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/6-guardduty/6.1-enableguardduty/">
+           <b> 6.1 </b> Enable GuardDuty
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/6-guardduty/6.2-configuredatasources/" title="Configure Data Sources" class="dd-item
+        
+        active
+        
+        ">
+      <a href="//localhost:1313/6-guardduty/6.2-configuredatasources/">
+           <b> 6.2 </b> Configure Data Sources
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/7-monitoring/" title="Monitoring &amp; Alerting" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/7-monitoring/">
+           <b> 7. </b> Monitoring &amp; Alerting
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/7-monitoring/7.1-createdashboard/" title="Create Dashboard" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/7-monitoring/7.1-createdashboard/">
+           <b> 7.1 </b> Create Dashboard
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/7-monitoring/7.2-createalarms/" title="Create Alarms" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/7-monitoring/7.2-createalarms/">
+           <b> 7.2 </b> Create Alarms
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/7-monitoring/7.3-setupsns/" title="Setup SNS" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/7-monitoring/7.3-setupsns/">
+           <b> 7.3 </b> Setup SNS
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/8-cleanup/" title="Resource Cleanup" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/8-cleanup/">
+           <b> 8. </b> Resource Cleanup
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+          
+        
+    </ul>
+
+    
+    
+      <section id="shortcuts">
+        <h3>More</h3>
+        <ul>
+          
+              <li>
+                  <a class="padding" href="https://www.facebook.com/groups/awsstudygroupfcj/"><i class='fab fa-facebook'></i> AWS Study Group</a>
+              </li>
+          
+        </ul>
+      </section>
+    
+
+    
+    <section id="prefooter">
+      <hr/>
+      <ul>
+      
+        <li>
+          <a class="padding">
+            <i class="fas fa-language fa-fw"></i>
+          <div class="select-style">
+            <select id="select-language" onchange="location = this.value;">
+          
+          
+          
+              
+              
+                  
+                    
+                    
+                      <option id="en" value="//localhost:1313/6-guardduty/6.2-configuredatasources/" selected>English</option>
+                    
+                  
+              
+                  
+              
+          
+              
+              
+                  
+              
+                  
+                    
+                    
+                      <option id="vi" value="//localhost:1313/vi/6-guardduty/6.2-configuredatasources/">Tiếng Việt</option>
+                    
+                  
+              
+          
+        </select>
+        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+          width="255px" height="255px" viewBox="0 0 255 255" style="enable-background:new 0 0 255 255;" xml:space="preserve">
+          <g>
+            <g id="arrow-drop-down">
+              <polygon points="0,63.75 127.5,191.25 255,63.75 		" />
+            </g>
+          </g>
+        </svg>
+        </div>
+        </a>
+        </li>
+      
+
+      
+        <li><a class="padding" href="#" data-clear-history-toggle=""><i class="fas fa-history fa-fw"></i> Clear History</a></li>
+      
+      </ul>
+    </section>
+    
+    <section id="footer">
+      <left>
+    
+     <b> Workshop</b> <br>
+    <img src="https://hitwebcounter.com/counter/counter.php?page=7920860&style=0038&nbdigits=9&type=page&initCount=0" title="Migrate" Alt="web counter"   border="0" /></a>  <br>
+     <b> <a href="https://cloudjourney.awsstudygroup.com/">Cloud Journey</a></b> <br>
+    <img src="https://hitwebcounter.com/counter/counter.php?page=7830807&style=0038&nbdigits=9&type=page&initCount=0" title="Total CLoud Journey" Alt="web counter"   border="0"   />
+     
+</left>
+<left>
+    <br>
+    <br>
+        <b> Last Updated </b> <br>
+        <i><font color=orange>30-07-2025 </font></i>
+    </left>
+    <left>
+        <br>
+        <br>
+            <b> Team </b> <br>
+           
+            <i> <a href="https://www.linkedin.com/in/nguyenkimkha/"  style="color:orange">Nguyễn Kim Kha  </a> <br>
+              
+               
+        </i>
+        </left>
+
+<script async defer src="https://buttons.github.io/buttons.js"></script>
+
+    </section>
+  </div>
+</nav>
+
+
+
+
+        <section id="body">
+        <div id="overlay"></div>
+        <div class="padding highlightable">
+              
+              <div>
+                <div id="top-bar">
+                
+                
+                <div id="breadcrumbs" itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb">
+                    <span id="sidebar-toggle-span">
+                        <a href="#" id="sidebar-toggle" data-sidebar-toggle="">
+                          <i class="fas fa-bars"></i>
+                        </a>
+                    </span>
+                  
+                  <span id="toc-menu"><i class="fas fa-list-alt"></i></span>
+                  
+                  <span class="links">
+                 
+                 
+                    
+          
+          
+            
+            
+          
+          
+            
+            
+          
+          
+            <a href='//localhost:1313/'>Zero Trust Network Security Implementation</a> > <a href='//localhost:1313/6-guardduty/'>Enable & Configure GuardDuty</a> > Configure Data Sources
+          
+        
+          
+        
+          
+        
+                 
+                  </span>
+                </div>
+                
+                    <div class="progress">
+    <div class="wrapper">
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#configure-guardduty-data-sources">Configure GuardDuty Data Sources</a>
+      <ul>
+        <li><a href="#step-1-review-current-data-sources">Step 1: Review Current Data Sources</a></li>
+        <li><a href="#step-2-configure-vpc-flow-logs">Step 2: Configure VPC Flow Logs</a></li>
+        <li><a href="#step-3-configure-dns-logs">Step 3: Configure DNS Logs</a></li>
+        <li><a href="#step-4-configure-cloudtrail-events">Step 4: Configure CloudTrail Events</a></li>
+        <li><a href="#step-5-enable-eks-audit-logs-if-applicable">Step 5: Enable EKS Audit Logs (If Applicable)</a></li>
+        <li><a href="#step-6-configure-lambda-network-logs">Step 6: Configure Lambda Network Logs</a></li>
+        <li><a href="#step-7-set-up-custom-threat-intelligence">Step 7: Set Up Custom Threat Intelligence</a></li>
+        <li><a href="#step-8-configure-trusted-ip-lists">Step 8: Configure Trusted IP Lists</a></li>
+        <li><a href="#step-9-configure-finding-frequency">Step 9: Configure Finding Frequency</a></li>
+        <li><a href="#step-10-configure-export-settings">Step 10: Configure Export Settings</a></li>
+        <li><a href="#step-11-test-data-source-configuration">Step 11: Test Data Source Configuration</a></li>
+        <li><a href="#summary">Summary</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+                
+              </div>
+            </div>
+            
+        <div id="head-tags">
+        
+        </div>
+        
+        <div id="body-inner">
+          
+            <h1>
+              
+              Configure Data Sources
+            </h1>
+          
+
+        
+
+
+
+	<h2 id="configure-guardduty-data-sources">Configure GuardDuty Data Sources</h2>
+<p>In this step, we will configure and optimize GuardDuty data sources for enhanced threat detection and customize the analysis settings for our Zero Trust environment.</p>
+<h3 id="step-1-review-current-data-sources">Step 1: Review Current Data Sources</h3>
+<ol>
+<li><strong>Access GuardDuty Settings</strong>
+<ul>
+<li>In GuardDuty console, go to <strong>Settings</strong></li>
+<li>Click on <strong>Data sources</strong> tab</li>
+<li>Review currently enabled data sources</li>
+</ul>
+</li>
+</ol>
+<p><img src="../../images/6-guardduty/6.2-configuredatasources/gd-001-review-sources.png" alt="Review Data Sources"></p>
+<h3 id="step-2-configure-vpc-flow-logs">Step 2: Configure VPC Flow Logs</h3>
+<ol>
+<li><strong>Optimize VPC Flow Logs Settings</strong>
+<ul>
+<li>Ensure VPC Flow Logs are enabled for all VPCs</li>
+<li>Configure appropriate log format and destination</li>
+</ul>
+</li>
+</ol>
+<p><strong>VPC Flow Logs Configuration:</strong></p>
+<ul>
+<li><strong>Log destination</strong>: CloudWatch Logs</li>
+<li><strong>Log format</strong>: Custom format with security-relevant fields</li>
+<li><strong>Traffic type</strong>: ALL (accepted and rejected)</li>
+</ul>
+<p><img src="../../images/6-guardduty/6.2-configuredatasources/gd-002-vpc-flow-logs.png" alt="Configure VPC Flow Logs"></p>
+<ol start="2">
+<li><strong>Custom Flow Log Format</strong></li>
+</ol>
+<pre tabindex="0"><code>${srcaddr} ${dstaddr} ${srcport} ${dstport} ${protocol} ${packets} ${bytes} ${windowstart} ${windowend} ${action} ${flowlogstatus}
+</code></pre><p><img src="../../images/6-guardduty/6.2-configuredatasources/gd-003-flow-log-format.png" alt="Custom Flow Log Format"></p>
+<h3 id="step-3-configure-dns-logs">Step 3: Configure DNS Logs</h3>
+<ol>
+<li><strong>Enable DNS Logging</strong>
+<ul>
+<li>Verify DNS logging is enabled</li>
+<li>Configure DNS query logging for threat detection</li>
+</ul>
+</li>
+</ol>
+<p><img src="../../images/6-guardduty/6.2-configuredatasources/gd-004-dns-logs.png" alt="Configure DNS Logs"></p>
+<ol start="2">
+<li><strong>DNS Log Settings</strong>
+<ul>
+<li><strong>Query logging</strong>: Enabled</li>
+<li><strong>Response logging</strong>: Enabled for malicious domains</li>
+<li><strong>Retention period</strong>: 30 days (adjust as needed)</li>
+</ul>
+</li>
+</ol>
+<h3 id="step-4-configure-cloudtrail-events">Step 4: Configure CloudTrail Events</h3>
+<ol>
+<li><strong>Verify CloudTrail Integration</strong>
+<ul>
+<li>Ensure CloudTrail is logging management events</li>
+<li>Configure data events for sensitive resources</li>
+</ul>
+</li>
+</ol>
+<p><img src="../../images/6-guardduty/6.2-configuredatasources/gd-005-cloudtrail.png" alt="Configure CloudTrail"></p>
+<ol start="2">
+<li><strong>CloudTrail Event Configuration</strong>
+<ul>
+<li><strong>Management events</strong>: All regions</li>
+<li><strong>Data events</strong>: S3 buckets with sensitive data</li>
+<li><strong>Insight events</strong>: Enabled for unusual patterns</li>
+</ul>
+</li>
+</ol>
+<p><img src="../../images/6-guardduty/6.2-configuredatasources/gd-006-cloudtrail-events.png" alt="CloudTrail Events"></p>
+<h3 id="step-5-enable-eks-audit-logs-if-applicable">Step 5: Enable EKS Audit Logs (If Applicable)</h3>
+<ol>
+<li><strong>Configure EKS Protection</strong>
+<ul>
+<li>If using EKS, enable EKS audit log analysis</li>
+<li>Configure EKS protection settings</li>
+</ul>
+</li>
+</ol>
+<p><img src="../../images/6-guardduty/6.2-configuredatasources/gd-007-eks-logs.png" alt="Enable EKS Logs"></p>
+<ol start="2">
+<li><strong>EKS Audit Configuration</strong>
+<ul>
+<li><strong>Audit log analysis</strong>: Enabled</li>
+<li><strong>Runtime monitoring</strong>: Enabled</li>
+<li><strong>Network traffic analysis</strong>: Enabled</li>
+</ul>
+</li>
+</ol>
+<h3 id="step-6-configure-lambda-network-logs">Step 6: Configure Lambda Network Logs</h3>
+<ol>
+<li><strong>Enable Lambda Protection</strong>
+<ul>
+<li>Configure Lambda network activity monitoring</li>
+<li>Enable Lambda function security analysis</li>
+</ul>
+</li>
+</ol>
+<p><img src="../../images/6-guardduty/6.2-configuredatasources/gd-008-lambda-logs.png" alt="Configure Lambda Logs"></p>
+<h3 id="step-7-set-up-custom-threat-intelligence">Step 7: Set Up Custom Threat Intelligence</h3>
+<ol>
+<li><strong>Add Custom Threat Intel Lists</strong>
+<ul>
+<li>Go to <strong>Lists</strong> → <strong>Threat intel</strong></li>
+<li>Upload custom threat intelligence feeds</li>
+</ul>
+</li>
+</ol>
+<p><img src="../../images/6-guardduty/6.2-configuredatasources/gd-009-threat-intel.png" alt="Custom Threat Intel"></p>
+<ol start="2">
+<li><strong>Threat Intelligence Configuration</strong>
+<ul>
+<li><strong>Malicious IP lists</strong>: Upload known bad actor IPs</li>
+<li><strong>Domain lists</strong>: Malicious domain names</li>
+<li><strong>Update frequency</strong>: Daily</li>
+<li><strong>Format</strong>: Plain text, one entry per line</li>
+</ul>
+</li>
+</ol>
+<h3 id="step-8-configure-trusted-ip-lists">Step 8: Configure Trusted IP Lists</h3>
+<ol>
+<li><strong>Create Trusted IP List</strong>
+<ul>
+<li>Go to <strong>Lists</strong> → <strong>Trusted IPs</strong></li>
+<li>Upload list of known good IP addresses</li>
+</ul>
+</li>
+</ol>
+<p><img src="../../images/6-guardduty/6.2-configuredatasources/gd-010-trusted-ips.png" alt="Trusted IP Lists"></p>
+<ol start="2">
+<li><strong>Trusted IP Configuration</strong></li>
+</ol>
+<pre tabindex="0"><code># Corporate office IPs
+203.0.113.0/24
+198.51.100.0/24
+
+# Partner organization IPs  
+192.0.2.0/24
+
+# Cloud provider management IPs
+# Add your specific trusted ranges
+</code></pre><p><img src="../../images/6-guardduty/6.2-configuredatasources/gd-011-trusted-ip-config.png" alt="Trusted IP Config"></p>
+<h3 id="step-9-configure-finding-frequency">Step 9: Configure Finding Frequency</h3>
+<ol>
+<li><strong>Set Finding Generation Frequency</strong>
+<ul>
+<li>Go to <strong>Settings</strong> → <strong>General</strong></li>
+<li>Configure finding update frequency</li>
+</ul>
+</li>
+</ol>
+<p><img src="../../images/6-guardduty/6.2-configuredatasources/gd-012-finding-frequency.png" alt="Finding Frequency"></p>
+<ol start="2">
+<li><strong>Frequency Settings</strong>
+<ul>
+<li><strong>Finding updates</strong>: Every 6 hours</li>
+<li><strong>Archived findings</strong>: 90 days retention</li>
+<li><strong>Sample finding generation</strong>: Enabled for testing</li>
+</ul>
+</li>
+</ol>
+<h3 id="step-10-configure-export-settings">Step 10: Configure Export Settings</h3>
+<ol>
+<li><strong>Set Up Finding Export</strong>
+<ul>
+<li>Configure automatic export to S3</li>
+<li>Set up finding export to security tools</li>
+</ul>
+</li>
+</ol>
+<p><img src="../../images/6-guardduty/6.2-configuredatasources/gd-013-export-settings.png" alt="Export Settings"></p>
+<ol start="2">
+<li><strong>Export Configuration</strong>
+<ul>
+<li><strong>Destination</strong>: S3 bucket for security logs</li>
+<li><strong>Format</strong>: JSON</li>
+<li><strong>Frequency</strong>: Every 6 hours</li>
+<li><strong>Encryption</strong>: KMS encryption enabled</li>
+</ul>
+</li>
+</ol>
+<h3 id="step-11-test-data-source-configuration">Step 11: Test Data Source Configuration</h3>
+<ol>
+<li><strong>Validate Data Sources</strong>
+<ul>
+<li>Generate test activities to verify detection</li>
+<li>Check that all data sources are healthy</li>
+<li>Monitor for proper finding generation</li>
+</ul>
+</li>
+</ol>
+<p><img src="../../images/6-guardduty/6.2-configuredatasources/gd-014-test-sources.png" alt="Test Data Sources"></p>
+<ol start="2">
+<li><strong>Data Source Health Check</strong>
+<ul>
+<li><strong>VPC Flow Logs</strong>: ✅ Healthy</li>
+<li><strong>DNS Logs</strong>: ✅ Healthy</li>
+<li><strong>CloudTrail</strong>: ✅ Healthy</li>
+<li><strong>Threat Intelligence</strong>: ✅ Updated</li>
+</ul>
+</li>
+</ol>
+<p><img src="../../images/6-guardduty/6.2-configuredatasources/gd-015-health-check.png" alt="Health Check"></p>
+<h3 id="summary">Summary</h3>
+<p>✅ <strong>Completed Tasks:</strong></p>
+<ul>
+<li>Configured VPC Flow Logs with custom format</li>
+<li>Enabled comprehensive DNS logging</li>
+<li>Optimized CloudTrail event collection</li>
+<li>Set up EKS and Lambda protection (if applicable)</li>
+<li>Added custom threat intelligence feeds</li>
+<li>Created trusted IP lists for false positive reduction</li>
+<li>Configured finding generation and export settings</li>
+<li>Validated all data source configurations</li>
+<li>Established monitoring for data source health</li>
+</ul>
+<p><strong>Data Source Benefits:</strong></p>
+<ul>
+<li><strong>Comprehensive Coverage</strong>: Multiple data sources for complete visibility</li>
+<li><strong>Custom Intelligence</strong>: Tailored threat intelligence for your environment</li>
+<li><strong>Reduced False Positives</strong>: Trusted IP lists minimize noise</li>
+<li><strong>Automated Export</strong>: Findings automatically exported for analysis</li>
+<li><strong>Health Monitoring</strong>: Continuous monitoring of data source status</li>
+</ul>
+<p><strong>Security Enhancement:</strong></p>
+<ul>
+<li><strong>Multi-layered Detection</strong>: Network, DNS, and API activity monitoring</li>
+<li><strong>Custom Threat Detection</strong>: Organization-specific threat intelligence</li>
+<li><strong>Evidence Collection</strong>: Detailed logs for incident investigation</li>
+<li><strong>Compliance Support</strong>: Comprehensive audit trail maintenance</li>
+</ul>
+<p><strong>Next Step:</strong> <a href="../7.1-createdashboard/">Create Dashboard</a></p>
+
+
+
+
+
+<footer class=" footline" >
+	
+</footer>
+
+        
+        </div> 
+        
+
+      </div>
+
+    <div id="navigation">
+        
+        
+        
+        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+        
+        
+
+
+	 
+	 
+		
+			<a class="nav nav-prev" href="//localhost:1313/6-guardduty/6.1-enableguardduty/" title="Enable GuardDuty"> <i class="fa fa-chevron-left"></i></a>
+		
+		
+			<a class="nav nav-next" href="//localhost:1313/7-monitoring/" title="Monitoring &amp; Alerting" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
+		
+	
+    </div>
+
+    </section>
+    
+    <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
+      <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
+    </div>
+    <script src="//localhost:1313/js/clipboard.min.js?1754817525"></script>
+    <script src="//localhost:1313/js/perfect-scrollbar.min.js?1754817525"></script>
+    <script src="//localhost:1313/js/perfect-scrollbar.jquery.min.js?1754817525"></script>
+    <script src="//localhost:1313/js/jquery.sticky.js?1754817525"></script>
+    <script src="//localhost:1313/js/featherlight.min.js?1754817525"></script>
+    <script src="//localhost:1313/js/highlight.pack.js?1754817525"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+    <script src="//localhost:1313/js/modernizr.custom-3.6.0.js?1754817525"></script>
+    <script src="//localhost:1313/js/learn.js?1754817525"></script>
+    <script src="//localhost:1313/js/hugo-learn.js?1754817525"></script>
+
+    <link href="//localhost:1313/mermaid/mermaid.css?1754817525" rel="stylesheet" />
+    <script src="//localhost:1313/mermaid/mermaid.js?1754817525"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    <script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-158079754-2', 'auto');
+  ga('send', 'pageview');
+
+</script>
+  </body>
+</html>

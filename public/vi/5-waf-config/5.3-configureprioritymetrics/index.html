@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="vi" class="js csstransforms3d">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="Hugo 0.148.0">
+    <meta name="description" content="">
+<meta name="author" content="journeyoftheaverageguy@gmail.com">
+
+    <link rel="icon" href="//localhost:1313/images/favicon.png" type="image/png">
+
+    <title>Cấu hình Priority Metrics :: AWS System Manager</title>
+
+    
+    <link href="//localhost:1313/css/nucleus.css?1754731325" rel="stylesheet">
+    <link href="//localhost:1313/css/fontawesome-all.min.css?1754731325" rel="stylesheet">
+    <link href="//localhost:1313/css/hybrid.css?1754731325" rel="stylesheet">
+    <link href="//localhost:1313/css/featherlight.min.css?1754731325" rel="stylesheet">
+    <link href="//localhost:1313/css/perfect-scrollbar.min.css?1754731325" rel="stylesheet">
+    <link href="//localhost:1313/css/auto-complete.css?1754731325" rel="stylesheet">
+    <link href="//localhost:1313/css/atom-one-dark-reasonable.css?1754731325" rel="stylesheet">
+    <link href="//localhost:1313/css/theme.css?1754731325" rel="stylesheet">
+    <link href="//localhost:1313/css/hugo-theme.css?1754731325" rel="stylesheet">
+    
+    <link href="//localhost:1313/css/theme-workshop.css?1754731325" rel="stylesheet">
+    
+    
+
+    <script src="//localhost:1313/js/jquery-3.3.1.min.js?1754731325"></script>
+
+    <style>
+      :root #header + #content > #left > #rlblock_left{
+          display:none !important;
+      }
+      
+    </style>
+    
+  </head>
+  <body class="" data-url="//localhost:1313/vi/5-waf-config/5.3-configureprioritymetrics/">
+    <nav id="sidebar" class="showVisitedLinks">
+
+
+
+  <div id="header-wrapper">
+    <div id="header">
+      <a id="logo" href="//localhost:1313/">
+
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="30%"><defs><style>.cls-1{fill:#fff;}.cls-2{fill:#f90;fill-rule:evenodd;}</style></defs><title>AWS-Logo_White-Color</title><path class="cls-1" d="M14.09,10.85a4.7,4.7,0,0,0,.19,1.48,7.73,7.73,0,0,0,.54,1.19.77.77,0,0,1,.12.38.64.64,0,0,1-.32.49l-1,.7a.83.83,0,0,1-.44.15.69.69,0,0,1-.49-.23,3.8,3.8,0,0,1-.6-.77q-.25-.42-.51-1a6.14,6.14,0,0,1-4.89,2.3,4.54,4.54,0,0,1-3.32-1.19,4.27,4.27,0,0,1-1.22-3.2A4.28,4.28,0,0,1,3.61,7.75,6.06,6.06,0,0,1,7.69,6.46a12.47,12.47,0,0,1,1.76.13q.92.13,1.91.36V5.73a3.65,3.65,0,0,0-.79-2.66A3.81,3.81,0,0,0,7.86,2.3a7.71,7.71,0,0,0-1.79.22,12.78,12.78,0,0,0-1.79.57,4.55,4.55,0,0,1-.58.22l-.26,0q-.35,0-.35-.52V2a1.09,1.09,0,0,1,.12-.58,1.2,1.2,0,0,1,.47-.35A10.88,10.88,0,0,1,5.77.32,10.19,10.19,0,0,1,8.36,0a6,6,0,0,1,4.35,1.35,5.49,5.49,0,0,1,1.38,4.09ZM7.34,13.38a5.36,5.36,0,0,0,1.72-.31A3.63,3.63,0,0,0,10.63,12,2.62,2.62,0,0,0,11.19,11a5.63,5.63,0,0,0,.16-1.44v-.7a14.35,14.35,0,0,0-1.53-.28,12.37,12.37,0,0,0-1.56-.1,3.84,3.84,0,0,0-2.47.67A2.34,2.34,0,0,0,5,11a2.35,2.35,0,0,0,.61,1.76A2.4,2.4,0,0,0,7.34,13.38Zm13.35,1.8a1,1,0,0,1-.64-.16,1.3,1.3,0,0,1-.35-.65L15.81,1.51a3,3,0,0,1-.15-.67.36.36,0,0,1,.41-.41H17.7a1,1,0,0,1,.65.16,1.4,1.4,0,0,1,.33.65l2.79,11,2.59-11A1.17,1.17,0,0,1,24.39.6a1.1,1.1,0,0,1,.67-.16H26.4a1.1,1.1,0,0,1,.67.16,1.17,1.17,0,0,1,.32.65L30,12.39,32.88,1.25A1.39,1.39,0,0,1,33.22.6a1,1,0,0,1,.65-.16h1.54a.36.36,0,0,1,.41.41,1.36,1.36,0,0,1,0,.26,3.64,3.64,0,0,1-.12.41l-4,12.86a1.3,1.3,0,0,1-.35.65,1,1,0,0,1-.64.16H29.25a1,1,0,0,1-.67-.17,1.26,1.26,0,0,1-.32-.67L25.67,3.64,23.11,14.34a1.26,1.26,0,0,1-.32.67,1,1,0,0,1-.67.17Zm21.36.44a11.28,11.28,0,0,1-2.56-.29,7.44,7.44,0,0,1-1.92-.67,1,1,0,0,1-.61-.93v-.84q0-.52.38-.52a.9.9,0,0,1,.31.06l.42.17a8.77,8.77,0,0,0,1.83.58,9.78,9.78,0,0,0,2,.2,4.48,4.48,0,0,0,2.43-.55,1.76,1.76,0,0,0,.86-1.57,1.61,1.61,0,0,0-.45-1.16A4.29,4.29,0,0,0,43,9.22l-2.41-.76A5.15,5.15,0,0,1,38,6.78a3.94,3.94,0,0,1-.83-2.41,3.7,3.7,0,0,1,.45-1.85,4.47,4.47,0,0,1,1.19-1.37A5.27,5.27,0,0,1,40.51.29,7.4,7.4,0,0,1,42.6,0a8.87,8.87,0,0,1,1.12.07q.57.07,1.08.19t.95.26a4.27,4.27,0,0,1,.7.29,1.59,1.59,0,0,1,.49.41.94.94,0,0,1,.15.55v.79q0,.52-.38.52a1.76,1.76,0,0,1-.64-.2,7.74,7.74,0,0,0-3.2-.64,4.37,4.37,0,0,0-2.21.47,1.6,1.6,0,0,0-.79,1.48,1.58,1.58,0,0,0,.49,1.18,4.94,4.94,0,0,0,1.83.92L44.55,7a5.08,5.08,0,0,1,2.57,1.6A3.76,3.76,0,0,1,47.9,11a4.21,4.21,0,0,1-.44,1.93,4.4,4.4,0,0,1-1.21,1.47,5.43,5.43,0,0,1-1.85.93A8.25,8.25,0,0,1,42.05,15.62Z"></path><path class="cls-2" d="M45.19,23.81C39.72,27.85,31.78,30,25,30A36.64,36.64,0,0,1,.22,20.57c-.51-.46-.06-1.09.56-.74A49.78,49.78,0,0,0,25.53,26.4,49.23,49.23,0,0,0,44.4,22.53C45.32,22.14,46.1,23.14,45.19,23.81Z"></path><path class="cls-2" d="M47.47,21.21c-.7-.9-4.63-.42-6.39-.21-.53.06-.62-.4-.14-.74,3.13-2.2,8.27-1.57,8.86-.83s-.16,5.89-3.09,8.35c-.45.38-.88.18-.68-.32C46.69,25.8,48.17,22.11,47.47,21.21Z"></path></svg>
+
+</a>
+
+    </div>
+    
+        <div class="searchbox">
+    <label for="search-by"><i class="fas fa-search"></i></label>
+    <input data-search-input id="search-by" type="search" placeholder="Search...">
+    <span data-search-clear=""><i class="fas fa-times"></i></span>
+</div>
+
+<script type="text/javascript" src="//localhost:1313/js/lunr.min.js?1754731325"></script>
+<script type="text/javascript" src="//localhost:1313/js/auto-complete.js?1754731325"></script>
+<script type="text/javascript">
+    
+        var baseurl = "\/\/localhost:1313\/\/vi";
+    
+</script>
+<script type="text/javascript" src="//localhost:1313/js/search.js?1754731325"></script>
+
+    
+  </div>
+
+    <div class="highlightable">
+    <ul class="topics">
+
+        
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-introduce/" title="Giới thiệu" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/vi/1-introduce/">
+           <b> 1. </b> Giới thiệu
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/2-prerequiste/" title=" Các bước chuẩn bị " class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/vi/2-prerequiste/">
+           <b> 2. </b>  Các bước chuẩn bị 
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/3-vpc-network/" title="Cấu hình mạng VPC" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/vi/3-vpc-network/">
+           <b> 3. </b> Cấu hình mạng VPC
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/3-vpc-network/3.1-createvpc/" title="Tạo VPC" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/vi/3-vpc-network/3.1-createvpc/">
+           <b> 3.1 </b> Tạo VPC
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/3-vpc-network/3.2-createsecuritygroups/" title="Tạo Security Groups" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/vi/3-vpc-network/3.2-createsecuritygroups/">
+           <b> 3.2 </b> Tạo Security Groups
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/3-vpc-network/3.3-createvpcendpoints/" title="Tạo VPC Endpoints" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/vi/3-vpc-network/3.3-createvpcendpoints/">
+           <b> 3.3 </b> Tạo VPC Endpoints
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/3-vpc-network/3.4-createnetworkacls/" title="Tạo Network ACLs" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/vi/3-vpc-network/3.4-createnetworkacls/">
+           <b> 3.4 </b> Tạo Network ACLs
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-iam-policies/" title="Cấu hình IAM Policies" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/vi/4-iam-policies/">
+           <b> 4. </b> Cấu hình IAM Policies
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-iam-policies/4.1-createapppolicy/" title="Tạo Application Policy" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/vi/4-iam-policies/4.1-createapppolicy/">
+           <b> 4.1 </b> Tạo Application Policy
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-iam-policies/4.2-createdbpolicy/" title="Tạo Database Policy" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/vi/4-iam-policies/4.2-createdbpolicy/">
+           <b> 4.2 </b> Tạo Database Policy
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-iam-policies/4.3-createmonitoringpolicy/" title="Tạo Monitoring Policy" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/vi/4-iam-policies/4.3-createmonitoringpolicy/">
+           <b> 4.3 </b> Tạo Monitoring Policy
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-iam-policies/4.4-createroles/" title="Tạo Roles" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/vi/4-iam-policies/4.4-createroles/">
+           <b> 4.4 </b> Tạo Roles
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-iam-policies/4.5-createusergroups/" title="Tạo User Groups" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/vi/4-iam-policies/4.5-createusergroups/">
+           <b> 4.5 </b> Tạo User Groups
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/5-waf-config/" title="Cấu hình AWS WAF" class="dd-item
+        parent
+        
+        
+        ">
+      <a href="//localhost:1313/vi/5-waf-config/">
+           <b> 5. </b> Cấu hình AWS WAF
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/5-waf-config/5.1-createwebacl/" title="Tạo Web ACL" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/vi/5-waf-config/5.1-createwebacl/">
+           <b> 5.1 </b> Tạo Web ACL
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/5-waf-config/5.2-addmanagedrulesgroups/" title="Thêm Managed Rules Groups" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/vi/5-waf-config/5.2-addmanagedrulesgroups/">
+           <b> 5.2 </b> Thêm Managed Rules Groups
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/5-waf-config/5.3-configureprioritymetrics/" title="Cấu hình Priority Metrics" class="dd-item
+        
+        active
+        
+        ">
+      <a href="//localhost:1313/vi/5-waf-config/5.3-configureprioritymetrics/">
+           <b> 5.3 </b> Cấu hình Priority Metrics
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/6-guardduty/" title="Kích hoạt &amp; Cấu hình GuardDuty" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/vi/6-guardduty/">
+           <b> 6. </b> Kích hoạt &amp; Cấu hình GuardDuty
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/6-guardduty/6.1-enableguardduty/" title="Kích hoạt GuardDuty" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/vi/6-guardduty/6.1-enableguardduty/">
+           <b> 6.1 </b> Kích hoạt GuardDuty
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/6-guardduty/6.2-configuredatasources/" title="Cấu hình Data Sources" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/vi/6-guardduty/6.2-configuredatasources/">
+           <b> 6.2 </b> Cấu hình Data Sources
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/7-monitoring/" title="Giám sát &amp; Cảnh báo" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/vi/7-monitoring/">
+           <b> 7. </b> Giám sát &amp; Cảnh báo
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/7-monitoring/7.1-createdashboard/" title="Tạo Dashboard" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/vi/7-monitoring/7.1-createdashboard/">
+           <b> 7.1 </b> Tạo Dashboard
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/7-monitoring/7.2-createalarms/" title="Tạo Alarms" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/vi/7-monitoring/7.2-createalarms/">
+           <b> 7.2 </b> Tạo Alarms
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/7-monitoring/7.3-setupsns/" title="Thiết lập SNS" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/vi/7-monitoring/7.3-setupsns/">
+           <b> 7.3 </b> Thiết lập SNS
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/8-cleanup/" title="Dọn dẹp Tài nguyên" class="dd-item
+        
+        
+        
+        ">
+      <a href="//localhost:1313/vi/8-cleanup/">
+           <b> 8. </b> Dọn dẹp Tài nguyên
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+          
+        
+    </ul>
+
+    
+    
+      <section id="shortcuts">
+        <h3>More</h3>
+        <ul>
+          
+              <li>
+                  <a class="padding" href="https://www.facebook.com/groups/awsstudygroupfcj/"><i class='fab fa-facebook'></i> AWS Study Group</a>
+              </li>
+          
+        </ul>
+      </section>
+    
+
+    
+    <section id="prefooter">
+      <hr/>
+      <ul>
+      
+        <li>
+          <a class="padding">
+            <i class="fas fa-language fa-fw"></i>
+          <div class="select-style">
+            <select id="select-language" onchange="location = this.value;">
+          
+          
+          
+              
+              
+                  
+                    
+                    
+                      <option id="en" value="//localhost:1313/5-waf-config/5.3-configureprioritymetrics/">English</option>
+                    
+                  
+              
+                  
+              
+          
+              
+              
+                  
+              
+                  
+                    
+                    
+                      <option id="vi" value="//localhost:1313/vi/5-waf-config/5.3-configureprioritymetrics/" selected>Tiếng Việt</option>
+                    
+                  
+              
+          
+        </select>
+        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+          width="255px" height="255px" viewBox="0 0 255 255" style="enable-background:new 0 0 255 255;" xml:space="preserve">
+          <g>
+            <g id="arrow-drop-down">
+              <polygon points="0,63.75 127.5,191.25 255,63.75 		" />
+            </g>
+          </g>
+        </svg>
+        </div>
+        </a>
+        </li>
+      
+
+      
+        <li><a class="padding" href="#" data-clear-history-toggle=""><i class="fas fa-history fa-fw"></i> Clear History</a></li>
+      
+      </ul>
+    </section>
+    
+    <section id="footer">
+      <left>
+    
+     <b> Workshop</b> <br>
+    <img src="https://hitwebcounter.com/counter/counter.php?page=7920860&style=0038&nbdigits=9&type=page&initCount=0" title="Migrate" Alt="web counter"   border="0" /></a>  <br>
+     <b> <a href="https://cloudjourney.awsstudygroup.com/">Cloud Journey</a></b> <br>
+    <img src="https://hitwebcounter.com/counter/counter.php?page=7830807&style=0038&nbdigits=9&type=page&initCount=0" title="Total CLoud Journey" Alt="web counter"   border="0"   />
+     
+</left>
+<left>
+    <br>
+    <br>
+        <b> Last Updated </b> <br>
+        <i><font color=orange>30-07-2025 </font></i>
+    </left>
+    <left>
+        <br>
+        <br>
+            <b> Team </b> <br>
+           
+            <i> <a href="https://www.linkedin.com/in/nguyenkimkha/"  style="color:orange">Nguyễn Kim Kha  </a> <br>
+              
+               
+        </i>
+        </left>
+
+<script async defer src="https://buttons.github.io/buttons.js"></script>
+
+    </section>
+  </div>
+</nav>
+
+
+
+
+        <section id="body">
+        <div id="overlay"></div>
+        <div class="padding highlightable">
+              
+              <div>
+                <div id="top-bar">
+                
+                
+                <div id="breadcrumbs" itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb">
+                    <span id="sidebar-toggle-span">
+                        <a href="#" id="sidebar-toggle" data-sidebar-toggle="">
+                          <i class="fas fa-bars"></i>
+                        </a>
+                    </span>
+                  
+                  <span id="toc-menu"><i class="fas fa-list-alt"></i></span>
+                  
+                  <span class="links">
+                 
+                 
+                    
+          
+          
+            
+            
+          
+          
+            
+            
+          
+          
+            <a href='//localhost:1313/vi/'>Triển Khai Zero Trust Network Security</a> > <a href='//localhost:1313/vi/5-waf-config/'>Cấu hình AWS WAF</a> > Cấu hình Priority Metrics
+          
+        
+          
+        
+          
+        
+                 
+                  </span>
+                </div>
+                
+                    <div class="progress">
+    <div class="wrapper">
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#cấu-hình-waf-priority-và-metrics">Cấu hình WAF Priority và Metrics</a>
+      <ul>
+        <li><a href="#bước-1-xem-lại-current-rule-priorities">Bước 1: Xem lại Current Rule Priorities</a></li>
+        <li><a href="#bước-2-optimize-rule-priority-order">Bước 2: Optimize Rule Priority Order</a></li>
+        <li><a href="#bước-3-cấu-hình-cloudwatch-metrics">Bước 3: Cấu hình CloudWatch Metrics</a></li>
+        <li><a href="#bước-4-thiết-lập-rule-specific-metrics">Bước 4: Thiết lập Rule-Specific Metrics</a></li>
+        <li><a href="#bước-5-tạo-custom-cloudwatch-dashboard">Bước 5: Tạo Custom CloudWatch Dashboard</a></li>
+        <li><a href="#bước-6-cấu-hình-waf-logging">Bước 6: Cấu hình WAF Logging</a></li>
+        <li><a href="#bước-7-thiết-lập-waf-alarms">Bước 7: Thiết lập WAF Alarms</a></li>
+        <li><a href="#bước-8-test-và-validate-configuration">Bước 8: Test và Validate Configuration</a></li>
+        <li><a href="#tóm-tắt">Tóm tắt</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+                
+              </div>
+            </div>
+            
+        <div id="head-tags">
+        
+        </div>
+        
+        <div id="body-inner">
+          
+            <h1>
+              
+              Cấu hình Priority Metrics
+            </h1>
+          
+
+        
+
+
+
+	<h2 id="cấu-hình-waf-priority-và-metrics">Cấu hình WAF Priority và Metrics</h2>
+<p>Trong bước này, chúng ta sẽ cấu hình rule priorities và thiết lập comprehensive metrics monitoring cho WAF để optimize performance và security effectiveness.</p>
+<h3 id="bước-1-xem-lại-current-rule-priorities">Bước 1: Xem lại Current Rule Priorities</h3>
+<ol>
+<li>
+<p><strong>Truy cập WAF Rules</strong></p>
+<ul>
+<li>Đi đến AWS WAF console</li>
+<li>Chọn <code>ZeroTrust-WebACL</code></li>
+<li>Click vào tab <strong>Rules</strong></li>
+</ul>
+</li>
+<li>
+<p><strong>Xem lại Existing Rule Priorities</strong></p>
+<ul>
+<li>Core rule set: Priority 100</li>
+<li>Known bad inputs: Priority 200</li>
+<li>SQL injection: Priority 300</li>
+<li>Rate limiting: Priority 600</li>
+</ul>
+</li>
+</ol>
+<h3 id="bước-2-optimize-rule-priority-order">Bước 2: Optimize Rule Priority Order</h3>
+<ol>
+<li><strong>Chỉnh sửa Rule Priorities</strong>
+<ul>
+<li>Click <strong>&ldquo;Edit&rdquo;</strong> trên rules tab</li>
+<li>Điều chỉnh priorities cho optimal performance</li>
+</ul>
+</li>
+</ol>
+<p><strong>Recommended Priority Order:</strong></p>
+<ul>
+<li><strong>IP Reputation (Priority 50)</strong>: Block known bad IPs trước</li>
+<li><strong>Rate Limiting (Priority 100)</strong>: Prevent DDoS sớm</li>
+<li><strong>Core Rule Set (Priority 200)</strong>: OWASP protection</li>
+<li><strong>SQL Injection (Priority 300)</strong>: Database protection</li>
+<li><strong>Known Bad Inputs (Priority 400)</strong>: Malicious payload filtering</li>
+</ul>
+<p><img src="../../images/5-waf-config/5.3-configureprioritymetrics/waf-003-edit-priorities.png" alt="Chỉnh sửa Rule Priorities"></p>
+<ol start="2">
+<li><strong>Save Priority Changes</strong>
+<ul>
+<li>Click <strong>&ldquo;Save&rdquo;</strong> để apply new priorities</li>
+<li>Xác minh rules đang trong correct order</li>
+</ul>
+</li>
+</ol>
+<p><img src="../../images/5-waf-config/5.3-configureprioritymetrics/waf-004-save-priorities.png" alt="Save Priority Changes"></p>
+<h3 id="bước-3-cấu-hình-cloudwatch-metrics">Bước 3: Cấu hình CloudWatch Metrics</h3>
+<ol>
+<li><strong>Kích hoạt Detailed Metrics</strong>
+<ul>
+<li>Đi đến tab <strong>Metrics</strong> trong Web ACL</li>
+<li>Enable tất cả available metrics cho monitoring</li>
+</ul>
+</li>
+</ol>
+<p><strong>Metrics cần Enable:</strong></p>
+<ul>
+<li><strong>AllowedRequests</strong>: Legitimate traffic count</li>
+<li><strong>BlockedRequests</strong>: Blocked malicious requests</li>
+<li><strong>CountedRequests</strong>: Total requests processed</li>
+<li><strong>SampledRequests</strong>: Sample của recent requests</li>
+</ul>
+<p><img src="../../images/5-waf-config/5.3-configureprioritymetrics/waf-005-enable-metrics.png" alt="Kích hoạt Detailed Metrics"></p>
+<h3 id="bước-4-thiết-lập-rule-specific-metrics">Bước 4: Thiết lập Rule-Specific Metrics</h3>
+<ol>
+<li><strong>Cấu hình Individual Rule Metrics</strong>
+<ul>
+<li>Mỗi rule nên có own CloudWatch metric</li>
+<li>Điều này helps identify rules nào most effective</li>
+</ul>
+</li>
+</ol>
+<p><strong>Rule Metric Configuration:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;MetricName&#34;</span>: <span style="color:#e6db74">&#34;ZeroTrust-CoreRuleSet-Blocks&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;Namespace&#34;</span>: <span style="color:#e6db74">&#34;AWS/WAFV2&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;Dimensions&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Name&#34;</span>: <span style="color:#e6db74">&#34;WebACL&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Value&#34;</span>: <span style="color:#e6db74">&#34;ZeroTrust-WebACL&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Name&#34;</span>: <span style="color:#e6db74">&#34;Rule&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;Value&#34;</span>: <span style="color:#e6db74">&#34;AWS-AWSManagedRulesCommonRuleSet&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ]
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p><img src="../../images/5-waf-config/5.3-configureprioritymetrics/waf-006-rule-metrics.png" alt="Rule Specific Metrics"></p>
+<h3 id="bước-5-tạo-custom-cloudwatch-dashboard">Bước 5: Tạo Custom CloudWatch Dashboard</h3>
+<ol>
+<li><strong>Tạo WAF Dashboard</strong>
+<ul>
+<li>Đi đến CloudWatch console</li>
+<li>Tạo dashboard mới: <code>ZeroTrust-WAF-Dashboard</code></li>
+</ul>
+</li>
+</ol>
+<p><img src="../../images/5-waf-config/5.3-configureprioritymetrics/waf-007-create-dashboard.png" alt="Tạo WAF Dashboard"></p>
+<ol start="2">
+<li><strong>Thêm WAF Widgets</strong>
+<ul>
+<li><strong>Request Volume</strong>: Line chart showing total requests</li>
+<li><strong>Block Rate</strong>: Percentage của blocked requests</li>
+<li><strong>Rule Effectiveness</strong>: Bar chart của blocks per rule</li>
+<li><strong>Geographic Distribution</strong>: Map widget (nếu available)</li>
+</ul>
+</li>
+</ol>
+<p><img src="../../images/5-waf-config/5.3-configureprioritymetrics/waf-008-add-widgets.png" alt="Thêm WAF Widgets"></p>
+<h3 id="bước-6-cấu-hình-waf-logging">Bước 6: Cấu hình WAF Logging</h3>
+<ol>
+<li><strong>Kích hoạt WAF Logging</strong>
+<ul>
+<li>Đi đến tab <strong>Logging</strong> trong Web ACL</li>
+<li>Click <strong>&ldquo;Enable logging&rdquo;</strong></li>
+</ul>
+</li>
+</ol>
+<p><img src="../../images/5-waf-config/5.3-configureprioritymetrics/waf-009-enable-logging.png" alt="Kích hoạt WAF Logging"></p>
+<ol start="2">
+<li><strong>Cấu hình Log Destination</strong>
+<ul>
+<li><strong>Destination</strong>: CloudWatch Logs</li>
+<li><strong>Log group</strong>: <code>/aws/wafv2/zerotrust</code></li>
+<li><strong>Log format</strong>: JSON</li>
+<li><strong>Sampling rate</strong>: 100% (cho workshop)</li>
+</ul>
+</li>
+</ol>
+<p><img src="../../images/5-waf-config/5.3-configureprioritymetrics/waf-010-log-destination.png" alt="Cấu hình Log Destination"></p>
+<h3 id="bước-7-thiết-lập-waf-alarms">Bước 7: Thiết lập WAF Alarms</h3>
+<ol>
+<li><strong>Tạo High Block Rate Alarm</strong>
+<ul>
+<li><strong>Metric</strong>: BlockedRequests</li>
+<li><strong>Threshold</strong>: &gt; 100 blocks per 5 minutes</li>
+<li><strong>Action</strong>: Send SNS notification</li>
+</ul>
+</li>
+</ol>
+<p><img src="../../images/5-waf-config/5.3-configureprioritymetrics/waf-011-block-alarm.png" alt="High Block Rate Alarm"></p>
+<ol start="2">
+<li><strong>Tạo Request Volume Alarm</strong>
+<ul>
+<li><strong>Metric</strong>: AllowedRequests</li>
+<li><strong>Threshold</strong>: &gt; 10000 requests per 5 minutes</li>
+<li><strong>Action</strong>: Send SNS notification cho potential DDoS</li>
+</ul>
+</li>
+</ol>
+<p><img src="../../images/5-waf-config/5.3-configureprioritymetrics/waf-012-volume-alarm.png" alt="Request Volume Alarm"></p>
+<h3 id="bước-8-test-và-validate-configuration">Bước 8: Test và Validate Configuration</h3>
+<ol>
+<li><strong>Generate Test Traffic</strong>
+<ul>
+<li>Send legitimate requests để verify allow rules</li>
+<li>Test malicious payloads để verify block rules</li>
+<li>Monitor metrics cho proper functioning</li>
+</ul>
+</li>
+</ol>
+<p><img src="../../images/5-waf-config/5.3-configureprioritymetrics/waf-014-test-config.png" alt="Test Configuration"></p>
+<ol start="2">
+<li><strong>Validate Metrics Collection</strong>
+<ul>
+<li>Check CloudWatch metrics đang được collected</li>
+<li>Xác minh alarms functioning</li>
+<li>Xem lại log entries trong CloudWatch Logs</li>
+</ul>
+</li>
+</ol>
+<p><img src="../../images/5-waf-config/5.3-configureprioritymetrics/waf-015-validate-metrics.png" alt="Validate Metrics"></p>
+<h3 id="tóm-tắt">Tóm tắt</h3>
+<p>✅ <strong>Các Nhiệm vụ Hoàn thành:</strong></p>
+<ul>
+<li>Optimize rule priorities cho maximum effectiveness</li>
+<li>Cấu hình comprehensive CloudWatch metrics</li>
+<li>Thiết lập detailed WAF logging đến CloudWatch Logs</li>
+<li>Tạo custom WAF monitoring dashboard</li>
+<li>Establish alarms cho security events</li>
+<li>Cấu hình sampled requests cho analysis</li>
+<li>Test và validate tất cả configurations</li>
+<li>Implement performance optimization</li>
+</ul>
+<p><strong>Monitoring Capabilities:</strong></p>
+<ul>
+<li><strong>Real-time Metrics</strong>: Live view của WAF performance</li>
+<li><strong>Historical Analysis</strong>: Trend analysis và pattern detection</li>
+<li><strong>Rule Effectiveness</strong>: Individual rule performance metrics</li>
+<li><strong>Automated Alerting</strong>: Proactive notification của security events</li>
+<li><strong>Detailed Logging</strong>: Complete request/response logging</li>
+<li><strong>Performance Optimization</strong>: Data-driven rule tuning</li>
+</ul>
+<p><strong>Lợi ích Bảo mật:</strong></p>
+<ul>
+<li><strong>Optimized Protection</strong>: Rules ordered by effectiveness</li>
+<li><strong>Comprehensive Visibility</strong>: Full visibility vào web traffic</li>
+<li><strong>Proactive Alerting</strong>: Early warning của potential attacks</li>
+<li><strong>Evidence Collection</strong>: Detailed logs cho forensic analysis</li>
+<li><strong>Performance Monitoring</strong>: Impact assessment trên application performance</li>
+</ul>
+<p><strong>Bước tiếp theo:</strong> <a href="../6.1-enableguardduty/">Kích hoạt GuardDuty</a></p>
+
+
+
+
+
+<footer class=" footline" >
+	
+</footer>
+
+        
+        </div> 
+        
+
+      </div>
+
+    <div id="navigation">
+        
+        
+        
+        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+        
+        
+
+
+	 
+	 
+		
+			<a class="nav nav-prev" href="//localhost:1313/vi/5-waf-config/5.2-addmanagedrulesgroups/" title="Thêm Managed Rules Groups"> <i class="fa fa-chevron-left"></i></a>
+		
+		
+			<a class="nav nav-next" href="//localhost:1313/vi/6-guardduty/" title="Kích hoạt &amp; Cấu hình GuardDuty" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
+		
+	
+    </div>
+
+    </section>
+    
+    <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
+      <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
+    </div>
+    <script src="//localhost:1313/js/clipboard.min.js?1754731325"></script>
+    <script src="//localhost:1313/js/perfect-scrollbar.min.js?1754731325"></script>
+    <script src="//localhost:1313/js/perfect-scrollbar.jquery.min.js?1754731325"></script>
+    <script src="//localhost:1313/js/jquery.sticky.js?1754731325"></script>
+    <script src="//localhost:1313/js/featherlight.min.js?1754731325"></script>
+    <script src="//localhost:1313/js/highlight.pack.js?1754731325"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+    <script src="//localhost:1313/js/modernizr.custom-3.6.0.js?1754731325"></script>
+    <script src="//localhost:1313/js/learn.js?1754731325"></script>
+    <script src="//localhost:1313/js/hugo-learn.js?1754731325"></script>
+
+    <link href="//localhost:1313/mermaid/mermaid.css?1754731325" rel="stylesheet" />
+    <script src="//localhost:1313/mermaid/mermaid.js?1754731325"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    <script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-158079754-2', 'auto');
+  ga('send', 'pageview');
+
+</script>
+  </body>
+</html>
